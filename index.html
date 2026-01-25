@@ -130,7 +130,7 @@
                     date: "Jan 2026",
                     tech: ["Stochastic Calculus", "Machine Learning", "Python"],
                     description: "A comprehensive analysis of Diffusion models as generative machine learning tools. Re-derived cost functions using optimal control theory, modeling noise-adding and de-noising processes as solutions to Stochastic Differential Equations (SDEs) and the Fokker-Planck equation.",
-                    link: "#",
+                    link: "AMATH_456_Project.pdf",
                     icon: <Cpu className="w-6 h-6" />
                 },
                 {
@@ -163,12 +163,12 @@
             ];
 
             const musicArrangements = [
-                "My Castle Town (Deltarune)",
-                "Great Fairy Fountain (The Legend of Zelda)",
-                "Main Theme (Chrono Trigger)",
-                "Supper (March Comes In Like a Lion)",
-                "Mabe Village (The Legend of Zelda: Link's Awakening)",
-                "Don't Ever Forget (Pokemon Mystery Dungeon)"
+                { title: "My Castle Town (Deltarune)", link: "https://musescore.com/user/69123724/scores/31198535" },
+                { title: "Great Fairy Fountain (The Legend of Zelda)", link: "https://musescore.com/user/69123724/scores/31198580" },
+                { title: "Main Theme (Chrono Trigger)", link: "https://musescore.com/user/69123724/scores/31198514" },
+                { title: "Supper (March Comes In Like a Lion)", link: "https://musescore.com/user/69123724/scores/31198598" },
+                { title: "Mabe Village (The Legend of Zelda: Link's Awakening)", link: "https://musescore.com/user/69123724/scores/31198625" },
+                { title: "Don't Ever Forget (Pokemon Mystery Dungeon)", link: "https://musescore.com/user/69123724/scores/31198586" }
             ];
 
             return (
@@ -375,7 +375,13 @@
                                             </div>
                                             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{project.date}</span>
                                         </div>
-                                        <h3 className="text-xl font-bold text-slate-900 mb-2">{project.title}</h3>
+                                        <h3 className="text-xl font-bold text-slate-900 mb-2">
+                                            {project.link && project.link !== "#" ? (
+                                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-600 transition-colors">{project.title}</a>
+                                            ) : (
+                                                project.title
+                                            )}
+                                        </h3>
                                         <p className="text-sm font-medium text-indigo-600 mb-4">{project.type}</p>
                                         <p className="text-slate-600 mb-6 text-sm leading-relaxed">
                                             {project.description}
