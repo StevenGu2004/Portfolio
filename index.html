@@ -6,68 +6,157 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Steven Gu | Portfolio</title>
 
+    <meta name="description" content="Steven Gu — Mathemusician | Physics Enthusiast">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Steven Gu | Portfolio">
+    <meta property="og:description" content="Steven Gu — Mathemusician | Physics Enthusiast">
+    <meta property="og:image" content="uwaterloo headshot picture.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steven Gu | Portfolio">
+    <meta name="twitter:description" content="Steven Gu — Mathemusician | Physics Enthusiast">
+    <meta name="twitter:image" content="uwaterloo headshot picture.jpg">
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23F6F5F1'/%3E%3Cpath%20d='M6%2016C10%206%2022%206%2026%2016C22%2026%2010%2026%206%2016Z'%20fill='none'%20stroke='%231A1A1E'%20stroke-width='2'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F5F1',
+                        ink: '#1A1A1E',
+                        pencil: '#5F5F67',
+                        rule: '#DAD8D0',
+                        physics: '#2743C4',
+                        music: '#B0842B',
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
 
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <style>
-        /* Custom scroll behavior */
+        :root {
+            --paper: #F6F5F1;
+            --ink: #1A1A1E;
+            --pencil: #5F5F67;
+            --rule: #DAD8D0;
+            --accent-physics: #2743C4;
+            --accent-music: #B0842B;
+        }
+
         html {
             scroll-behavior: smooth;
         }
 
-        /* Hide scrollbar for cleaner look in some browsers */
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "IBM Plex Sans", system-ui, sans-serif;
+            font-optical-sizing: auto;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        [id] {
+            scroll-margin-top: 4.5rem;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        ::selection {
+            background: #DDE3F8;
+            color: var(--ink);
+        }
+
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 10px;
         }
 
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: var(--paper);
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: #C9C6BB;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: var(--pencil);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-physics);
+            outline-offset: 3px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none;
+            }
+
+            .animate-bounce {
+                animation: none !important;
+            }
         }
     </style>
 </head>
 
-<body class="bg-slate-50">
+<body class="bg-paper text-ink font-sans">
     <div id="root"></div>
 
     <script type="text/babel">
-        // --- Icons Components (SVG) ---
+        const { useState, useEffect } = React;
+
+        // --- Icons (SVG) ---
 
         const Github = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-5c5.7-1.3 11-3.7 11-9 0-2.4-.9-4.7-2-6 0-1.2.3-3.2-1-3.2-.6-.2-1.8.6-4 2.2-1.7-.5-3.5-.5-5.2 0-2.2-1.6-3.4-2.4-4-2.2-1.3 0-1 .9-1 3.2-1.1 1.3-2 3.6-2 6 0 5.3 5.3 7.7 11 9a4.8 4.8 0 0 0-1 4.5V22" /></svg>
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
         );
 
         const Linkedin = (props) => (
             <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
         );
 
-        // Mail component kept for future use, but removed from display
         const Mail = (props) => (
             <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
-        );
-
-        const BookOpen = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-        );
-
-        const Code = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-        );
-
-        const Music = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
         );
 
         const ExternalLink = (props) => (
@@ -86,34 +175,17 @@
             <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg>
         );
 
-        const Cpu = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3" /><path d="M15 1v3" /><path d="M9 20v3" /><path d="M15 20v3" /><path d="M20 9h3" /><path d="M20 14h3" /><path d="M1 9h3" /><path d="M1 14h3" /></svg>
+        // --- Primitives ---
+
+        const Eyebrow = ({ children, className = "" }) => (
+            <p className={`font-mono text-[0.7rem] uppercase tracking-[0.18em] text-pencil ${className}`}>{children}</p>
         );
 
-        const Calculator = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
-        );
-
-        const Award = (props) => (
-            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
-        );
-
-        // --- Main App Component ---
-
-        const { useState, useEffect } = React;
+        // --- Main App ---
 
         const Portfolio = () => {
             const [isMenuOpen, setIsMenuOpen] = useState(false);
             const [activeSection, setActiveSection] = useState('home');
-
-            const scrollToSection = (sectionId) => {
-                setActiveSection(sectionId);
-                const element = document.getElementById(sectionId);
-                if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                }
-                setIsMenuOpen(false);
-            };
 
             const navItems = [
                 { id: 'about', label: 'About' },
@@ -123,7 +195,52 @@
                 { id: 'contact', label: 'Contact' },
             ];
 
+            const scrollToSection = (sectionId) => {
+                setActiveSection(sectionId);
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                setIsMenuOpen(false);
+            };
+
+            // Scroll-spy: highlight the section currently in view.
+            useEffect(() => {
+                const ids = ['home', ...navItems.map((i) => i.id)];
+                const sections = ids
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) setActiveSection(entry.target.id);
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                sections.forEach((s) => observer.observe(s));
+                return () => observer.disconnect();
+            }, []);
+
+            // Reveal sections on scroll-in.
+            useEffect(() => {
+                const els = document.querySelectorAll('.reveal');
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('is-visible');
+                            io.unobserve(e.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -10% 0px' });
+                els.forEach((el) => io.observe(el));
+                return () => io.disconnect();
+            }, []);
+
             const projects = [
+                {
+                    title: "BeamCROPS: Charge State Modelling for Beam Delivery",
+                    type: "Co-op Software Development",
+                    date: "May 2026 - Aug 2026",
+                    tech: ["Python", "NumPy", "Accelerator Physics", "Git"],
+                    description: "Developed accelerator utility Python package \u2018BeamCROPS\u2019 that simulates ion beam state going through the ISAC facilities at TRIUMF. Conducted independent research on the equilibrium charge state distribution of ions going through a carbon stripper foil.",
+                    link: "https://lin12.triumf.ca/text/public/TRI-BN-26-18.pdf",
+                },
                 {
                     title: "Optimal Control and Diffusion Models",
                     type: "Academic Research",
@@ -131,7 +248,6 @@
                     tech: ["Stochastic Calculus", "Machine Learning", "Python"],
                     description: "A comprehensive analysis of Diffusion models as generative machine learning tools. Re-derived cost functions using optimal control theory, modeling noise-adding and de-noising processes as solutions to Stochastic Differential Equations (SDEs) and the Fokker-Planck equation.",
                     link: "AMATH_456_Project.pdf",
-                    icon: <Cpu className="w-6 h-6" />
                 },
                 {
                     title: "The Double Pendulum: Numerical Solutions to a Chaotic System",
@@ -140,7 +256,6 @@
                     tech: ["NumPy", "SciPy", "Matplotlib", "Classical Mechanics"],
                     description: "Investigated the chaotic nature of the double pendulum using Lagrangian and Hamiltonian mechanics. Implemented numerical approximations (Runge-Kutta) to compare small-angle approximations vs. nonlinear systems, applying results to optimize angular velocity in tennis strokes.",
                     link: "https://github.com/StevenGu2004/Double-Pendulum-Simulation-Generator",
-                    icon: <Calculator className="w-6 h-6" />
                 },
                 {
                     title: "Arctic Permafrost Modelling",
@@ -149,7 +264,6 @@
                     tech: ["Python", "Numerical Modelling", "Data Analysis"],
                     description: "Modelled Arctic permafrost freeze-thaw cycles to simulate the impact of afforestation. Analyzed thermal physics data to compare ground temperatures, translating complex simulation results into technical figures for research publication.",
                     link: "#",
-                    icon: <Code className="w-6 h-6" />
                 },
                 {
                     title: "AI Healthcare Chatbot",
@@ -158,8 +272,53 @@
                     tech: ["Azure AI", "Project Management"],
                     description: "Led a 5-person team to design a healthcare AI solution. Applied Azure AI services for prototype design and risk mitigation, receiving 'Excellent Performance' rating from mentors.",
                     link: "#",
-                    icon: <Cpu className="w-6 h-6" />
                 }
+            ];
+
+            const experience = [
+                {
+                    role: "Software Developer",
+                    org: "TRIUMF, Beam Delivery Group",
+                    date: "May 2026 - Aug 2026",
+                    summary: "Developed accelerator utility Python package \u2018BeamCROPS\u2019 that simulates ion beam state going through the ISAC facilities at TRIUMF. Conducted independent research on the equilibrium charge state distribution of ions going through a carbon stripper foil. Managed project development and version control in a Linux environment using Git and Gitlab.",
+                    link: "https://lin12.triumf.ca/text/public/TRI-BN-26-18.pdf",
+                    linkLabel: "Read Work Term Report",
+                },
+                {
+                    role: "Research Assistant",
+                    org: "University of Waterloo, Faculty of Science",
+                    date: "Sep 2024 - Apr 2025",
+                    summary: "Modelled Arctic permafrost freeze-thaw cycles using Python and numerical techniques. Analyzed thermal physics data to simulate afforestation impacts and designed technical visualizations for research publications.",
+                },
+                {
+                    role: "WE Accelerate Participant (Microsoft Azure AI)",
+                    org: "University Guided Co-Op",
+                    date: "Jan 2024 - Apr 2024",
+                    summary: "Led a team to design an AI healthcare chatbot solution using Azure AI services. Responsible for project analysis, prototype design, and risk mitigation. Achieved \"Excellent Performance\" rating.",
+                },
+                {
+                    role: "Desmos Classroom Activity Developer",
+                    org: "Freelance/Project",
+                    date: "Apr 2022 - Jun 2022",
+                    summary: "Designed interactive math activities using Desmos Activity Builder and Computational Layer coding. Recreated the BC Numeracy 10 Provincial Sample Exam with interactive visuals.",
+                    link: "https://classroom.amplify.com/activity/62a915ab94b08a3034f859ec",
+                    linkLabel: "View Desmos Portfolio",
+                },
+            ];
+
+            const signatureFigures = [
+                {
+                    src: "double_pendulum.jpg",
+                    alt: "A frame from the double pendulum simulation: two coupled arms tracing a chaotic path.",
+                    caption: "Fig. 1: Double Pendulum Simulator",
+                    href: "https://github.com/StevenGu2004/Double-Pendulum-Simulation-Generator",
+                },
+                {
+                    src: "beamcrops_gitlab_icon.png",
+                    alt: "The BeamCROPS project logo: an ion beam traced over a field of wheat.",
+                    caption: "Fig. 2: Beam Calculator for Routing, Optimization, and Production Statistics",
+                    href: "https://lin12.triumf.ca/text/public/TRI-BN-26-18.pdf",
+                },
             ];
 
             const musicArrangements = [
@@ -172,52 +331,48 @@
             ];
 
             return (
-                <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+                <div className="min-h-screen bg-paper text-ink">
 
                     {/* Navigation */}
-                    <nav className="fixed w-full bg-white/90 backdrop-blur-sm z-50 border-b border-slate-200 shadow-sm">
-                        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="flex justify-between items-center h-16">
-                                <div className="flex-shrink-0 cursor-pointer" onClick={() => scrollToSection('home')}>
-                                    <span className="font-bold text-xl tracking-tight text-indigo-600">SG.</span>
-                                </div>
+                    <nav className="fixed inset-x-0 top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule">
+                        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+                            <div className="flex items-center justify-between h-16">
+                                <button onClick={() => scrollToSection('home')}
+                                    className="font-display text-lg font-semibold tracking-tight">
+                                    SG.
+                                </button>
 
                                 {/* Desktop Nav */}
-                                <div className="hidden md:flex space-x-8">
+                                <div className="hidden md:flex items-center gap-7">
                                     {navItems.map((item) => (
-                                        <button
-                                            key={item.id}
-                                            onClick={() => scrollToSection(item.id)}
-                                            className={`${activeSection === item.id ? 'text-indigo-600 font-medium' : 'text-slate-600 hover:text-indigo-500'
-                                                } transition-colors duration-200 text-sm uppercase tracking-wider`}
-                                        >
+                                        <button key={item.id} onClick={() => scrollToSection(item.id)}
+                                            className={`font-mono text-[0.7rem] uppercase tracking-[0.16em] pb-1 border-b transition-colors ${activeSection === item.id
+                                                ? 'text-ink border-physics'
+                                                : 'text-pencil border-transparent hover:text-ink'
+                                                }`}>
                                             {item.label}
                                         </button>
                                     ))}
                                 </div>
 
                                 {/* Mobile Menu Button */}
-                                <div className="md:hidden">
-                                    <button
-                                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                        className="text-slate-600 hover:text-indigo-600 focus:outline-none"
-                                    >
-                                        {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                                    </button>
-                                </div>
+                                <button onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                    className="md:hidden text-ink"
+                                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                                    aria-expanded={isMenuOpen}
+                                    aria-controls="mobile-menu">
+                                    {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                                </button>
                             </div>
                         </div>
 
                         {/* Mobile Nav */}
                         {isMenuOpen && (
-                            <div className="md:hidden bg-white border-b border-slate-200">
-                                <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                            <div id="mobile-menu" className="md:hidden border-b border-rule bg-paper">
+                                <div className="max-w-5xl mx-auto px-5 sm:px-8 py-2 flex flex-col">
                                     {navItems.map((item) => (
-                                        <button
-                                            key={item.id}
-                                            onClick={() => scrollToSection(item.id)}
-                                            className="block w-full text-left px-3 py-2 text-base font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 rounded-md"
-                                        >
+                                        <button key={item.id} onClick={() => scrollToSection(item.id)}
+                                            className="text-left py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-pencil hover:text-ink">
                                             {item.label}
                                         </button>
                                     ))}
@@ -226,257 +381,244 @@
                         )}
                     </nav>
 
-                    {/* Hero Section */}
-                    <section id="home" className="pt-32 pb-20 md:pt-48 md:pb-32 px-4 bg-gradient-to-br from-slate-50 via-white to-indigo-50">
-                        <div className="max-w-4xl mx-auto text-center">
-
-                            {/* Images Added Here */}
-                            <div className="flex justify-center gap-6 mb-8">
-                                <img
-                                    src="uwaterloo headshot picture.jpg"
-                                    alt="Steven Gu Headshot"
-                                    className="w-32 h-64 md:w-56 md:h-72 rounded-2xl object-cover border-4 border-white shadow-lg"
-                                />
-                            </div>
-
-                            <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight">
-                                Steven Gu
-                            </h1>
-                            <p className="text-xl md:text-2xl text-slate-600 mb-8 max-w-2xl mx-auto font-light">
-                                Mathemusician | Physics Enthusiast
-                            </p>
-
-                            <div className="flex justify-center space-x-6 mb-12">
-                                <a href="https://github.com/StevenGu2004" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-indigo-600 transition-colors transform hover:scale-110 duration-200">
-                                    <Github className="w-8 h-8" />
-                                </a>
-                                <a href="http://www.linkedin.com/in/steven-gu-2004yr12m03d" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-indigo-600 transition-colors transform hover:scale-110 duration-200">
-                                    <Linkedin className="w-8 h-8" />
-                                </a>
-                                {/* Email removed from here */}
-                            </div>
-                            <button
-                                onClick={() => scrollToSection('about')}
-                                className="animate-bounce bg-white p-2 rounded-full shadow-lg text-indigo-600 hover:bg-indigo-50 transition-colors border border-indigo-100"
-                            >
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                                </svg>
-                            </button>
-                        </div>
-                    </section>
-
-                    {/* About Section */}
-                    <section id="about" className="py-20 px-4 bg-white">
-                        <div className="max-w-4xl mx-auto">
-                            <div className="flex flex-col md:flex-row gap-12 items-start">
-                                <div className="flex-1">
-                                    <h2 className="text-3xl font-bold text-slate-900 mb-6 flex items-center">
-                                        <span className="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-4">
-                                            <BookOpen className="w-6 h-6" />
-                                        </span>
-                                        About Me
-                                    </h2>
-                                    <div className="prose prose-lg text-slate-600">
-                                        <p className="mb-4">
-                                            I am a Bachelor of Science candidate in <strong>Honours Mathematical Physics</strong> at the University of Waterloo (Co-op), expected to graduate in May 2027.
-                                        </p>
-                                        <p className="mb-4">
-                                            My studies lies at the intersection of rigorous mathematical physics and computational modelling. I have solid experience in OOP (Python, Java) and specialize in using libraries like <strong>NumPy</strong> and <strong>Matplotlib</strong> to simulate complex physical systems from Arctic permafrost cycles to chaotic double pendulums.
-                                        </p>
-                                        <p>
-                                            Beyond physics, I am an adaptable programmer (self-taught C#, Unity, Desmos CL) and a musician that enjoys arranging/performing video games and anime music. I thrive in collaborative environments, having led teams in both technical development and creative production projects.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="w-full md:w-1/3 bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                                    <h3 className="text-lg font-semibold mb-4 text-slate-900">Key Skills</h3>
-                                    <div className="flex flex-wrap gap-2">
-                                        {['Python', 'Java', 'Azure AI', 'NumPy', 'SciPy', 'Matplotlib', 'OOP', 'Desmos CL', 'Project Management'].map((skill) => (
-                                            <span key={skill} className="px-3 py-1 bg-white border border-slate-200 text-slate-600 text-sm rounded-full shadow-sm">
-                                                {skill}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <h3 className="text-lg font-semibold mt-6 mb-4 text-slate-900">Education</h3>
-                                    <div className="text-sm text-slate-600">
-                                        <p className="font-medium text-indigo-600">University of Waterloo</p>
-                                        <p>B.Sc. Honours Mathematical Physics</p>
-                                        <p>2022 - 2027 (Expected)</p>
-                                        <p className="mt-2 italic">Awards: President’s Scholarship of Distinction, Don E Brodie Scholarship</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Experience Section */}
-                    <section id="experience" className="py-20 px-4 bg-slate-50">
-                        <div className="max-w-4xl mx-auto">
-                            <h2 className="text-3xl font-bold text-slate-900 mb-12 flex items-center">
-                                <span className="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-4">
-                                    <Award className="w-6 h-6" />
-                                </span>
-                                Experience
-                            </h2>
-
-                            <div className="space-y-12">
-                                <div className="relative pl-8 border-l-2 border-indigo-200">
-                                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
-                                    <h3 className="text-xl font-bold text-slate-900">Research Assistant</h3>
-                                    <p className="text-indigo-600 font-medium mb-2">University of Waterloo, Faculty of Science | Sep 2024 - Apr 2025</p>
-                                    <p className="text-slate-600 mb-4">
-                                        Modelled Arctic permafrost freeze-thaw cycles using Python and numerical techniques. Analyzed thermal physics data to simulate afforestation impacts and designed technical visualizations for research publications.
-                                    </p>
-                                </div>
-
-                                <div className="relative pl-8 border-l-2 border-indigo-200">
-                                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-indigo-400"></div>
-                                    <h3 className="text-xl font-bold text-slate-900">WE Accelerate Participant (Microsoft Azure AI)</h3>
-                                    <p className="text-indigo-600 font-medium mb-2">University Guided Co-Op | Jan 2024 - Apr 2024</p>
-                                    <p className="text-slate-600 mb-4">
-                                        Led a team to design an AI healthcare chatbot solution using Azure AI services. Responsible for project analysis, prototype design, and risk mitigation. Achieved "Excellent Performance" rating.
-                                    </p>
-                                </div>
-
-                                <div className="relative pl-8 border-l-2 border-indigo-200">
-                                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-indigo-400"></div>
-                                    <h3 className="text-xl font-bold text-slate-900">Desmos Classroom Activity Developer</h3>
-                                    <p className="text-indigo-600 font-medium mb-2">Freelance/Project | Apr 2022 - Jun 2022</p>
-                                    <p className="text-slate-600 mb-4">
-                                        Designed interactive math activities using Desmos Activity Builder and Computational Layer coding. Recreated the BC Numeracy 10 Provincial Sample Exam with interactive visuals.
-                                    </p>
-                                    <a href="https://classroom.amplify.com/activity/62a915ab94b08a3034f859ec" className="inline-flex items-center text-sm text-indigo-600 hover:underline">
-                                        View Desmos Portfolio <ExternalLink className="w-3 h-3 ml-1" />
+                    <main>
+                        {/* Hero */}
+                        <section id="home" className="px-5 sm:px-8 pt-28 pb-16 md:pt-36 md:pb-20">
+                            <div className="max-w-3xl mx-auto text-center">
+                                <img src="uwaterloo headshot picture.jpg" alt="Steven Gu"
+                                    className="w-44 h-60 md:w-56 md:h-72 object-cover object-top rounded-2xl border border-rule mx-auto mb-8" />
+                                <h1 className="font-display font-semibold tracking-tight leading-[1.03] text-[2.75rem] sm:text-6xl md:text-7xl mb-5">
+                                    Steven Gu
+                                </h1>
+                                <p className="text-pencil font-light text-xl md:text-2xl mb-8">
+                                    Mathemusician | Physics Enthusiast
+                                </p>
+                                <div className="flex justify-center items-center gap-6 mb-12">
+                                    <a href="https://github.com/StevenGu2004" target="_blank" rel="noopener noreferrer"
+                                        aria-label="GitHub"
+                                        className="text-pencil hover:text-physics transition-colors">
+                                        <Github className="w-7 h-7" />
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/steven-gu-2004yr12m03d" target="_blank" rel="noopener noreferrer"
+                                        aria-label="LinkedIn"
+                                        className="text-pencil hover:text-physics transition-colors">
+                                        <Linkedin className="w-7 h-7" />
                                     </a>
                                 </div>
+                                <button onClick={() => scrollToSection('about')}
+                                    aria-label="Scroll to About Me"
+                                    className="animate-bounce mx-auto flex items-center justify-center w-10 h-10 rounded-full border border-rule bg-paper text-pencil hover:text-physics hover:border-physics transition-colors">
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    </svg>
+                                </button>
                             </div>
-                        </div>
-                    </section>
+                        </section>
 
-                    {/* Projects Section */}
-                    <section id="projects" className="py-20 px-4 bg-white">
-                        <div className="max-w-6xl mx-auto">
-                            <h2 className="text-3xl font-bold text-slate-900 mb-12 flex items-center">
-                                <span className="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-4">
-                                    <Code className="w-6 h-6" />
-                                </span>
-                                Physics & Code Projects
-                            </h2>
-
-                            <div className="grid md:grid-cols-2 gap-8">
-                                {projects.map((project, index) => (
-                                    <div key={index} className="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-shadow duration-300 group">
-                                        <div className="flex justify-between items-start mb-4">
-                                            <div className="p-3 bg-indigo-50 text-indigo-600 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                                {project.icon}
+                        {/* Signature figures */}
+                        <section className="px-5 sm:px-8 py-16 md:py-20 border-t border-rule">
+                            <div className="max-w-5xl mx-auto grid sm:grid-cols-2 gap-px bg-rule border border-rule">
+                                {signatureFigures.map((fig) => (
+                                    <figure key={fig.href} className="bg-paper">
+                                        <a href={fig.href} target="_blank" rel="noopener noreferrer"
+                                            className="group block p-5 sm:p-7 transition-colors hover:bg-white">
+                                            <div className="aspect-square overflow-hidden border border-rule">
+                                                <img src={fig.src} alt={fig.alt} loading="lazy"
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                                             </div>
-                                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{project.date}</span>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-900 mb-2">
-                                            {(project.link && project.link !== "#") ? (
-                                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-600 transition-colors">{project.title}</a>
-                                            ) : (
-                                                project.title
-                                            )}
-                                        </h3>
-                                        <p className="text-sm font-medium text-indigo-600 mb-4">{project.type}</p>
-                                        <p className="text-slate-600 mb-6 text-sm leading-relaxed">
-                                            {project.description}
-                                        </p>
-                                        <div className="flex flex-wrap gap-2 mt-auto">
-                                            {project.tech.map((t) => (
-                                                <span key={t} className="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                                                    {t}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
+                                            <figcaption className="mt-4 flex items-baseline justify-between gap-3">
+                                                <p className="font-mono text-[0.72rem] tracking-[0.01em] text-pencil">{fig.caption}</p>
+                                                <span className="font-mono text-[0.7rem] text-physics shrink-0">↗</span>
+                                            </figcaption>
+                                        </a>
+                                    </figure>
                                 ))}
                             </div>
-                        </div>
-                    </section>
+                        </section>
 
-                    {/* Music Section */}
-                    <section id="music" className="py-20 px-4 bg-slate-900 text-white relative overflow-hidden">
-                        {/* Abstract Background Element */}
-                        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
-
-                        <div className="max-w-4xl mx-auto relative z-10">
-                            <h2 className="text-3xl font-bold mb-12 flex items-center text-white">
-                                <span className="bg-indigo-500/20 text-indigo-300 p-2 rounded-lg mr-4">
-                                    <Music className="w-6 h-6" />
-                                </span>
-                                Music & Production
-                            </h2>
-
-                            <div className="grid md:grid-cols-2 gap-12">
-                                <div>
-                                    <h3 className="text-2xl font-bold mb-6 text-indigo-300">Arrangements</h3>
-                                    <p className="text-slate-300 mb-6">
-                                        A compilation of my MuseScore arrangements for woodwinds and saxophone ensembles. These pieces represent a blend of my technical understanding of music theory and creative adaptation.
-                                    </p>
-                                    <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
-                                        <ul className="space-y-4">
-                                            {musicArrangements.map((song, i) => (
-                                                <li key={i} className="flex items-center text-slate-300 hover:text-white transition-colors">
-                                                    <PlayCircle className="w-5 h-5 mr-3 text-indigo-400" />
-                                                    <a href={song.link} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 transition-colors">{song.title}</a>
-                                                </li>
-                                            ))}
-                                        </ul>
+                        {/* About */}
+                        <section id="about" className="px-5 sm:px-8 py-20 md:py-28 border-t border-rule">
+                            <div className="max-w-5xl mx-auto reveal">
+                                <div className="grid md:grid-cols-[1fr_17rem] gap-12 md:gap-16">
+                                    <div className="max-w-[62ch]">
+                                        <h2 className="font-display text-3xl md:text-4xl font-medium leading-tight mb-6">
+                                            About Me
+                                        </h2>
+                                        <div className="space-y-4 text-pencil leading-relaxed">
+                                            <p>
+                                                I am a Bachelor of Science candidate in <strong className="font-medium text-ink">Honours Mathematical Physics</strong> at the University of Waterloo (Co-op), expected to graduate in May 2027.
+                                            </p>
+                                            <p>
+                                                My studies lie at the intersection of rigorous mathematical physics and computational modelling. I have solid experience in OOP (Python, Java) and specialize in using libraries like <strong className="font-medium text-ink">NumPy</strong> and <strong className="font-medium text-ink">Matplotlib</strong> to simulate complex physical systems from Arctic permafrost cycles to chaotic double pendulums.
+                                            </p>
+                                            <p>
+                                                Beyond physics, I am an adaptable programmer (self-taught C#, Unity, Desmos CL) and a musician that enjoys arranging/performing video games and anime music. I thrive in collaborative environments, having led teams in both technical development and creative production projects.
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div>
-                                    <h3 className="text-2xl font-bold mb-6 text-indigo-300">Production Management</h3>
-                                    <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 mb-6">
-                                        <h4 className="font-bold text-lg mb-2">Sunshine Band Club</h4>
-                                        <p className="text-sm text-indigo-400 mb-4">Production Manager (2020 - 2022)</p>
-                                        <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                                            Directed audio and video production for online fundraising concerts. Coordinated a team of editors under tight schedules and led multiple musical collaboration projects.
+                                    <aside className="space-y-8">
+                                        <div>
+                                            <Eyebrow className="mb-3">Key Skills</Eyebrow>
+                                            <ul className="font-mono text-sm">
+                                                {['Python', 'C#', 'Azure AI', 'NumPy', 'SciPy', 'Matplotlib', 'Git', 'Linux', 'Desmos CL', 'Project Management'].map((skill) => (
+                                                    <li key={skill} className="py-1.5 border-b border-rule">{skill}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <Eyebrow className="mb-3">Education</Eyebrow>
+                                            <p className="font-display text-lg leading-snug">University of Waterloo</p>
+                                            <p className="text-sm text-pencil">B.Sc. Honours Mathematical Physics</p>
+                                            <p className="font-mono text-xs text-pencil mt-1">2022 - 2027 (Expected)</p>
+                                            <p className="text-sm text-pencil leading-relaxed italic mt-3">
+                                                Awards: President’s Scholarship of Distinction, Don E Brodie Scholarship, International Student Entrance Scholarship
+                                            </p>
+                                        </div>
+                                    </aside>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Experience */}
+                        <section id="experience" className="px-5 sm:px-8 py-20 md:py-28 border-t border-rule">
+                            <div className="max-w-5xl mx-auto reveal">
+                                <div className="grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16">
+                                    <h2 className="font-display text-3xl md:text-4xl font-medium leading-tight">
+                                        Experience
+                                    </h2>
+                                    <ol className="border-l border-rule">
+                                        {experience.map((job, i) => (
+                                            <li key={i} className="relative pl-6 pb-10 last:pb-0">
+                                                <span className="absolute left-[-4.5px] top-2 w-2 h-2 rounded-full bg-physics" />
+                                                <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-pencil mb-1.5">{job.date}</p>
+                                                <h3 className="font-display text-xl font-medium leading-snug">{job.role}</h3>
+                                                <p className="text-sm text-physics mb-2">{job.org}</p>
+                                                <p className="text-sm text-pencil leading-relaxed max-w-[54ch]">{job.summary}</p>
+                                                {job.link && (
+                                                    <a href={job.link} target="_blank" rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1.5 mt-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink border-b border-physics pb-0.5">
+                                                        {job.linkLabel} <ExternalLink className="w-3 h-3" />
+                                                    </a>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Projects */}
+                        <section id="projects" className="px-5 sm:px-8 py-20 md:py-28 border-t border-rule">
+                            <div className="max-w-5xl mx-auto reveal">
+                                <h2 className="font-display text-3xl md:text-4xl font-medium leading-tight mb-12 max-w-[22ch]">
+                                    Physics &amp; Code Projects
+                                </h2>
+                                <div className="grid sm:grid-cols-2 gap-px bg-rule border border-rule">
+                                    {projects.map((project, index) => {
+                                        const linked = project.link && project.link !== "#";
+                                        const Wrap = linked ? 'a' : 'div';
+                                        return (
+                                            <Wrap key={index}
+                                                {...(linked ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                                className={`group bg-paper p-7 flex flex-col transition-colors ${linked ? 'hover:bg-white' : ''}`}>
+                                                <div className="flex items-baseline justify-between gap-3 mb-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-pencil">
+                                                    <span>{project.type}</span>
+                                                    <span className="shrink-0">{project.date}</span>
+                                                </div>
+                                                <h3 className="font-display text-xl font-medium leading-snug mb-3">
+                                                    {project.title}
+                                                    {linked && <span className="text-physics"> ↗</span>}
+                                                </h3>
+                                                <p className="text-sm text-pencil leading-relaxed mb-5 flex-1">
+                                                    {project.description}
+                                                </p>
+                                                <div className="font-mono text-xs text-pencil">{project.tech.join('  ·  ')}</div>
+                                            </Wrap>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Music */}
+                        <section id="music" className="px-5 sm:px-8 py-20 md:py-28 bg-ink text-paper">
+                            <div className="max-w-5xl mx-auto reveal">
+                                <h2 className="font-display text-3xl md:text-4xl font-medium leading-tight mb-10">
+                                    Music &amp; Production
+                                </h2>
+                                <div className="grid md:grid-cols-[1fr_1.25fr] gap-12 md:gap-16">
+                                    <div>
+                                        <h3 className="font-display text-2xl font-medium leading-tight mb-5">
+                                            Arrangements
+                                        </h3>
+                                        <p className="text-sm leading-relaxed text-paper/70 mb-10">
+                                            A compilation of my MuseScore arrangements for woodwinds and saxophone
+                                            ensembles. These pieces represent a blend of my technical understanding
+                                            of music theory and creative adaptation.
                                         </p>
-                                        <a
-                                            href="https://www.youtube.com/@sunshinebandclub9808"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors text-sm font-medium"
-                                        >
-                                            <PlayCircle className="w-4 h-4 mr-2" />
-                                            Visit YouTube Channel
+                                        <div className="border-t border-white/10 pt-6">
+                                            <h3 className="font-display text-2xl font-medium leading-tight mb-4">
+                                                Production Management
+                                            </h3>
+                                            <p className="font-display text-lg font-medium mb-1">Sunshine Band Club</p>
+                                            <p className="font-mono text-xs text-music mb-3">Production Manager (2020 - 2022)</p>
+                                            <p className="text-sm leading-relaxed text-paper/70 mb-5">
+                                                Directed audio and video production for online fundraising concerts.
+                                                Coordinated a team of editors under tight schedules and led multiple
+                                                musical collaboration projects.
+                                            </p>
+                                            <a href="https://www.youtube.com/@sunshinebandclub9808" target="_blank" rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper border-b border-music pb-1 hover:text-music">
+                                                <PlayCircle className="w-4 h-4" /> Visit YouTube Channel
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <ol className="font-mono">
+                                        {musicArrangements.map((song, i) => (
+                                            <li key={i}>
+                                                <a href={song.link} target="_blank" rel="noopener noreferrer"
+                                                    className="group flex items-baseline gap-4 py-4 border-t border-white/10">
+                                                    <span className="text-xs tabular-nums text-paper/40">{String(i + 1).padStart(2, '0')}</span>
+                                                    <span className="flex-1 font-sans text-[0.95rem] text-paper/90 group-hover:text-paper">{song.title}</span>
+                                                    <span className="text-music">↗</span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+
+                    {/* Footer / Contact */}
+                    <footer id="contact" className="px-5 sm:px-8 py-20 md:py-24 border-t border-rule">
+                        <div className="max-w-5xl mx-auto reveal">
+                            <div className="grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16">
+                                <h2 className="font-display text-3xl md:text-4xl font-medium leading-tight">
+                                    Let's Connect
+                                </h2>
+                                <div>
+                                    <div className="flex flex-col sm:flex-row gap-5 sm:gap-10 font-mono text-[0.7rem] uppercase tracking-[0.16em]">
+                                        <a href="mailto:steven.gu1203@gmail.com"
+                                            className="inline-flex items-center gap-2 text-pencil hover:text-ink border-b border-transparent hover:border-physics pb-1 w-fit">
+                                            <Mail className="w-4 h-4" /> Email
+                                        </a>
+                                        <a href="https://github.com/StevenGu2004" target="_blank" rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 text-pencil hover:text-ink border-b border-transparent hover:border-physics pb-1 w-fit">
+                                            <Github className="w-4 h-4" /> GitHub
+                                        </a>
+                                        <a href="https://www.linkedin.com/in/steven-gu-2004yr12m03d" target="_blank" rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 text-pencil hover:text-ink border-b border-transparent hover:border-physics pb-1 w-fit">
+                                            <Linkedin className="w-4 h-4" /> LinkedIn
                                         </a>
                                     </div>
-
-
+                                    <p className="mt-12 font-mono text-xs text-pencil">
+                                        {new Date().getFullYear()} Steven Gu. Built with React &amp; Tailwind CSS.
+                                    </p>
                                 </div>
                             </div>
-                        </div>
-                    </section>
-
-                    {/* Footer */}
-                    <footer id="contact" className="bg-white border-t border-slate-200 py-12 px-4">
-                        <div className="max-w-4xl mx-auto text-center">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-8">Let's Connect</h2>
-                            <div className="flex justify-center gap-8 mb-8">
-                                {/* Email removed from here */}
-                                <a href="https://github.com/StevenGu2004" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center group">
-                                    <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors mb-2">
-                                        <Github className="w-6 h-6" />
-                                    </div>
-                                    <span className="text-sm text-slate-500">GitHub</span>
-                                </a>
-                                <a href="http://www.linkedin.com/in/steven-gu-2004yr12m03d" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center group">
-                                    <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors mb-2">
-                                        <Linkedin className="w-6 h-6" />
-                                    </div>
-                                    <span className="text-sm text-slate-500">LinkedIn</span>
-                                </a>
-                            </div>
-                            <p className="text-slate-400 text-sm">
-                                {new Date().getFullYear()} Steven Gu. Built with React & Tailwind CSS.
-                            </p>
                         </div>
                     </footer>
                 </div>
